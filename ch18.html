@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>19&nbsp; Chapter 18 — The Technology Model – Technology Architecture</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./summary.html" rel="next">
+<link href="./ch17.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch16.html">Part VI — Technology Strategy</a></li><li class="breadcrumb-item"><a href="./ch18.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Technology Model</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Technology Architecture</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction — Technology as Capability Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Technology as Capability Extension</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Tools and Human Capability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Mechanism, System, and Infrastructure</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — Cost Reduction, Scale, and Adoption</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Industrial Technologies</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — Energy and Machines</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Materials and Manufacturing</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Transportation and Communication</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Digital Technologies</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Computing and Software</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Internet and Platforms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Data, Cloud, and Cyber Systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — AI Technologies</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Machine Learning and Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Foundation Models and Agents</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — AI Infrastructure and Toolchains</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Technology and Society</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Technology and Labor</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Technology and Power</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Technology and Institutions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Technology Strategy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Technology Adoption and Diffusion</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Building with Technology</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Technology Model</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Summary</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendices</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#chapter-mission" id="toc-chapter-mission" class="nav-link active" data-scroll-target="#chapter-mission"><span class="header-section-number">19.1</span> Chapter Mission</a></li>
+  <li><a href="#core-question" id="toc-core-question" class="nav-link" data-scroll-target="#core-question"><span class="header-section-number">19.2</span> Core Question</a></li>
+  <li><a href="#main-argument" id="toc-main-argument" class="nav-link" data-scroll-target="#main-argument"><span class="header-section-number">19.3</span> Main Argument</a></li>
+  <li><a href="#conceptual-model-the-fourteen-field-technology-model" id="toc-conceptual-model-the-fourteen-field-technology-model" class="nav-link" data-scroll-target="#conceptual-model-the-fourteen-field-technology-model"><span class="header-section-number">19.4</span> Conceptual Model: The Fourteen-Field Technology Model</a>
+  <ul class="collapse">
+  <li><a href="#group-1-core-identity" id="toc-group-1-core-identity" class="nav-link" data-scroll-target="#group-1-core-identity"><span class="header-section-number">19.4.1</span> Group 1: Core Identity</a></li>
+  <li><a href="#group-2-mechanism-and-infrastructure" id="toc-group-2-mechanism-and-infrastructure" class="nav-link" data-scroll-target="#group-2-mechanism-and-infrastructure"><span class="header-section-number">19.4.2</span> Group 2: Mechanism and Infrastructure</a></li>
+  <li><a href="#group-3-use-and-spread" id="toc-group-3-use-and-spread" class="nav-link" data-scroll-target="#group-3-use-and-spread"><span class="header-section-number">19.4.3</span> Group 3: Use and Spread</a></li>
+  <li><a href="#group-4-consequences-and-governance" id="toc-group-4-consequences-and-governance" class="nav-link" data-scroll-target="#group-4-consequences-and-governance"><span class="header-section-number">19.4.4</span> Group 4: Consequences and Governance</a></li>
+  <li><a href="#using-the-model" id="toc-using-the-model" class="nav-link" data-scroll-target="#using-the-model"><span class="header-section-number">19.4.5</span> Using the Model</a></li>
+  <li><a href="#building-a-one-page-technology-map" id="toc-building-a-one-page-technology-map" class="nav-link" data-scroll-target="#building-a-one-page-technology-map"><span class="header-section-number">19.4.6</span> Building a One-Page Technology Map</a></li>
+  </ul></li>
+  <li><a href="#key-distinctions" id="toc-key-distinctions" class="nav-link" data-scroll-target="#key-distinctions"><span class="header-section-number">19.5</span> Key Distinctions</a></li>
+  <li><a href="#examples" id="toc-examples" class="nav-link" data-scroll-target="#examples"><span class="header-section-number">19.6</span> Examples</a></li>
+  <li><a href="#boundary-and-misuse" id="toc-boundary-and-misuse" class="nav-link" data-scroll-target="#boundary-and-misuse"><span class="header-section-number">19.7</span> Boundary and Misuse</a></li>
+  <li><a href="#connection-to-other-systems" id="toc-connection-to-other-systems" class="nav-link" data-scroll-target="#connection-to-other-systems"><span class="header-section-number">19.8</span> Connection to Other Systems</a></li>
+  <li><a href="#personal-use" id="toc-personal-use" class="nav-link" data-scroll-target="#personal-use"><span class="header-section-number">19.9</span> Personal Use</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">19.10</span> Chapter Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch16.html">Part VI — Technology Strategy</a></li><li class="breadcrumb-item"><a href="./ch18.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Technology Model</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — The Technology Model</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="chapter-mission" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="chapter-mission"><span class="header-section-number">19.1</span> Chapter Mission</h2>
+<p>To synthesize the entire book into a single, reusable model for understanding any technology, and to show how this model connects to personal learning and the broader World Architecture Series.</p>
+</section>
+<section id="core-question" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="core-question"><span class="header-section-number">19.2</span> Core Question</h2>
+<p>What is a general, reusable framework for analyzing any technology — from a hand tool to an AI system — such that its structure, function, dependencies, and consequences are visible?</p>
+</section>
+<section id="main-argument" class="level2" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="main-argument"><span class="header-section-number">19.3</span> Main Argument</h2>
+<p>Technology architecture provides a stable structural schema for analyzing any technology. The Technology Model, consisting of fourteen fields, allows the analyst to examine a technology not as a gadget or novelty, but as a system of capability extension, mechanism, infrastructure, cost transformation, workflow change, adoption dynamics, dependency, system effects, risks, and governance. This model is the central output of this book. Mastery of the model enables clear thinking about any technology, in any domain, at any time.</p>
+</section>
+<section id="conceptual-model-the-fourteen-field-technology-model" class="level2" data-number="19.4">
+<h2 data-number="19.4" class="anchored" data-anchor-id="conceptual-model-the-fourteen-field-technology-model"><span class="header-section-number">19.4</span> Conceptual Model: The Fourteen-Field Technology Model</h2>
+<p>The Technology Model has fourteen fields, organized into four groups.</p>
+<section id="group-1-core-identity" class="level3" data-number="19.4.1">
+<h3 data-number="19.4.1" class="anchored" data-anchor-id="group-1-core-identity"><span class="header-section-number">19.4.1</span> Group 1: Core Identity</h3>
+<p>These fields establish what the technology is and what problem it addresses.</p>
+<p><strong>1. Problem.</strong> What limitation, friction, constraint, or need does the technology address? Every technology begins as a response to a problem. The problem may be physical (lifting a heavy object), cognitive (remembering a large set of facts), coordination-related (synchronizing work across distance), or institutional (enforcing a rule reliably). If you cannot state the problem clearly, you do not yet understand the technology.</p>
+<p><strong>2. Capability Extension.</strong> What human, organizational, or computational capability does the technology extend? Technology extends physical force, sensory range, memory capacity, communication speed, analytical power, coordination scale, or decision speed. Identifying the extended capability reveals what the technology actually changes.</p>
+</section>
+<section id="group-2-mechanism-and-infrastructure" class="level3" data-number="19.4.2">
+<h3 data-number="19.4.2" class="anchored" data-anchor-id="group-2-mechanism-and-infrastructure"><span class="header-section-number">19.4.2</span> Group 2: Mechanism and Infrastructure</h3>
+<p>These fields examine how the technology works and what it depends on.</p>
+<p><strong>3. Mechanism.</strong> How does the technology work at a structural level? What is the core operating principle? A lever works by mechanical advantage. A database works by structured storage and indexed retrieval. A language model works by statistical pattern completion over a trained representation. The mechanism is the essential how.</p>
+<p><strong>4. Components.</strong> What materials, devices, software, models, protocols, interfaces, or procedures make the technology work? Components are the tangible or codifiable elements that implement the mechanism. They are the parts that can be listed, sourced, built, and maintained.</p>
+<p><strong>5. Infrastructure.</strong> What external systems does the technology require? Infrastructure includes energy, networks, roads, cloud platforms, data pipelines, chip fabrication, standards bodies, skilled labor, supply chains, maintenance systems, and institutional arrangements. A technology is only as capable as its infrastructure allows.</p>
+<p><strong>6. Cost Transformation.</strong> What costs does the technology reduce, shift, externalize, or create? Costs include time, labor, energy, capital, information, coordination, risk, distance, replication, and decision costs. Cost transformation is the primary mechanism through which a technology creates or destroys value.</p>
+</section>
+<section id="group-3-use-and-spread" class="level3" data-number="19.4.3">
+<h3 data-number="19.4.3" class="anchored" data-anchor-id="group-3-use-and-spread"><span class="header-section-number">19.4.3</span> Group 3: Use and Spread</h3>
+<p>These fields examine how the technology enters the world and what happens when it does.</p>
+<p><strong>7. Workflow Change.</strong> What tasks, processes, routines, roles, or coordination patterns does the technology change? Technology does not merely add capability; it reorganizes how work is done. Understanding workflow change reveals who benefits, who is displaced, and what new skills are required.</p>
+<p><strong>8. Adoption.</strong> Who adopts the technology, and why? What incentives, barriers, trust mechanisms, skills, and complementary systems are required for adoption? Adoption is where the technology meets the social world. A technology that is not adopted has no effect.</p>
+<p><strong>9. Scale.</strong> How does the technology scale? Through replication, manufacturing, software distribution, network effects, standards adoption, capital investment, or institutional deployment. Scale determines whether a technology remains a niche tool or becomes infrastructure.</p>
+<p><strong>10. Dependency.</strong> What new dependencies does the technology create? Dependencies may be on vendors, platforms, energy supply, data quality, standards bodies, skilled labor, maintenance schedules, or institutional stability. Every technology creates dependencies; the question is whether those dependencies are visible, manageable, and reversible.</p>
+</section>
+<section id="group-4-consequences-and-governance" class="level3" data-number="19.4.4">
+<h3 data-number="19.4.4" class="anchored" data-anchor-id="group-4-consequences-and-governance"><span class="header-section-number">19.4.4</span> Group 4: Consequences and Governance</h3>
+<p>These fields examine the broader effects and boundaries of the technology.</p>
+<p><strong>11. System Effect.</strong> How does the technology reshape industries, institutions, labor markets, power structures, culture, knowledge systems, geography, or daily life? System effects are the indirect, often delayed consequences of widespread adoption.</p>
+<p><strong>12. Failure Mode.</strong> How can the technology fail, be misused, become obsolete, create fragility, increase inequality, introduce security risks, or produce unintended consequences? Every technology has failure modes. Identifying them in advance allows for mitigation, monitoring, and responsible design.</p>
+<p><strong>13. Governance and Ethics.</strong> What rules, norms, accountability systems, safety standards, ownership structures, access conditions, or ethical boundaries are needed? Governance answers the question: who decides, and under what rules?</p>
+<p><strong>14. Future Path.</strong> How might the technology evolve, combine with other technologies, become infrastructure, commoditize, centralize, decentralize, or disappear? The future path is uncertain, but structural analysis reveals plausible trajectories and inflection points.</p>
+</section>
+<section id="using-the-model" class="level3" data-number="19.4.5">
+<h3 data-number="19.4.5" class="anchored" data-anchor-id="using-the-model"><span class="header-section-number">19.4.5</span> Using the Model</h3>
+<p>The model is best used as a structured inquiry template. To analyze any technology:</p>
+<ol type="1">
+<li>Begin with <strong>Problem</strong>. State it in one sentence. If you cannot, the technology is not yet well understood.</li>
+<li>Move to <strong>Capability Extension</strong> and <strong>Mechanism</strong>. These are the core identity of the technology.</li>
+<li>Map <strong>Components</strong> and <strong>Infrastructure</strong>. This reveals hidden dependencies.</li>
+<li>Analyze <strong>Cost Transformation</strong> and <strong>Workflow Change</strong>. These determine practical value.</li>
+<li>Examine <strong>Adoption</strong>, <strong>Scale</strong>, and <strong>Dependency</strong>. These reveal whether the technology can spread and what it locks in.</li>
+<li>Consider <strong>System Effect</strong>, <strong>Failure Mode</strong>, and <strong>Governance</strong>. These reveal the full consequences.</li>
+<li>End with <strong>Future Path</strong>. This opens the analysis to time and change.</li>
+</ol>
+</section>
+<section id="building-a-one-page-technology-map" class="level3" data-number="19.4.6">
+<h3 data-number="19.4.6" class="anchored" data-anchor-id="building-a-one-page-technology-map"><span class="header-section-number">19.4.6</span> Building a One-Page Technology Map</h3>
+<p>A one-page technology map is a compact summary of the fourteen fields. It fits on a single sheet of paper or a single screen. The format:</p>
+<ul>
+<li><strong>Header:</strong> Technology name, category (tool, machine, system, platform, protocol, model, etc.)</li>
+<li><strong>Left column:</strong> Problem, Capability Extension, Mechanism, Components, Infrastructure</li>
+<li><strong>Right column:</strong> Cost Transformation, Workflow Change, Adoption, Scale, Dependency</li>
+<li><strong>Bottom section:</strong> System Effect, Failure Mode, Governance and Ethics, Future Path</li>
+</ul>
+<p>The one-page map forces concision. If you cannot summarize each field in one or two sentences, you have not understood the technology deeply enough.</p>
+</section>
+</section>
+<section id="key-distinctions" class="level2" data-number="19.5">
+<h2 data-number="19.5" class="anchored" data-anchor-id="key-distinctions"><span class="header-section-number">19.5</span> Key Distinctions</h2>
+<p><strong>Technology model versus technology narrative.</strong> A narrative tells a story about a technology. A model reveals its structure. The model is repeatable and comparable; the narrative is specific and contextual. Use the model to test whether a narrative is complete.</p>
+<p><strong>Description versus analysis.</strong> Filling in the fields is description. Using the fields to compare technologies, identify gaps, and question assumptions is analysis. The model is a tool for thinking, not a form to fill.</p>
+<p><strong>Field completeness versus field weight.</strong> Not every field is equally important for every technology. A simple tool may have minimal infrastructure and governance needs. An AI system may require deep analysis of all fourteen fields. The weight of analysis should match the complexity of the technology.</p>
+</section>
+<section id="examples" class="level2" data-number="19.6">
+<h2 data-number="19.6" class="anchored" data-anchor-id="examples"><span class="header-section-number">19.6</span> Examples</h2>
+<p><strong>Example 1: A one-page map of a data analytics platform.</strong> Problem: business decisions are made without quantitative evidence. Capability Extension: analytical reasoning, data processing speed, visualization. Mechanism: data ingestion, storage, query, aggregation, and visualization. Components: database, query engine, charting library, dashboard interface. Infrastructure: cloud compute, network, data sources, security credentials. Cost Transformation: reduces time and skill required to produce reports. Workflow Change: analysts spend more time on interpretation, less on data preparation. Adoption: requires data literacy, organizational trust in dashboards. Scale: through cloud provisioning, multi-tenant architecture. Dependency: on data quality, platform vendor, cloud provider. System Effect: shifts decision culture from intuition to data. Failure Mode: misleading visualizations, data quality errors, overconfidence in dashboards. Governance: data access controls, audit trails, reporting standards. Future Path: integration with AI-generated insights, natural language querying.</p>
+<p><strong>Example 2: A one-page map of a physical access control system.</strong> Problem: unauthorized entry to restricted spaces. Capability Extension: security enforcement at scale, automated gatekeeping. Mechanism: identity verification (key, card, biometric) matched against an access list. Components: readers, locks, credentials, controller, database. Infrastructure: power, network, identity management system, installation, maintenance personnel. Cost Transformation: reduces need for security guards, shifts cost to hardware and administration. Workflow Change: entry becomes credential-based rather than human-judgment-based. Adoption: requires enrollment process, user training, trust in system reliability. Scale: through standardized hardware, centralized management. Dependency: on credential management system, power supply, hardware vendor. System Effect: creates audit trails, reduces flexibility in emergency scenarios. Failure Mode: lockout during power failure, credential spoofing, administrative error in access lists. Governance: who grants access, how appeals are handled, privacy of entry records. Future Path: mobile credentials, biometric evolution, cloud-managed systems.</p>
+</section>
+<section id="boundary-and-misuse" class="level2" data-number="19.7">
+<h2 data-number="19.7" class="anchored" data-anchor-id="boundary-and-misuse"><span class="header-section-number">19.7</span> Boundary and Misuse</h2>
+<p>The Technology Model is a framework for analysis, not a formula for prediction. It clarifies structure; it does not eliminate uncertainty.</p>
+<p>Do not use the model to claim that a technology is “good” or “bad.” The model reveals trade-offs, dependencies, and consequences. Judgment depends on values, context, and priorities.</p>
+<p>Do not treat the model as a complete ontology of technology. Some technologies have properties that do not fit neatly into any single field. The model is a starting point, not a cage.</p>
+<p>Do not use the model to replace domain expertise. The model helps organize knowledge; it cannot generate knowledge about specific mechanisms, industries, or technical details.</p>
+</section>
+<section id="connection-to-other-systems" class="level2" data-number="19.8">
+<h2 data-number="19.8" class="anchored" data-anchor-id="connection-to-other-systems"><span class="header-section-number">19.8</span> Connection to Other Systems</h2>
+<p>This model is the bridge between Technology Architecture and the rest of the World Architecture Series.</p>
+<p><strong>Discipline Architecture</strong> (the structure of knowledge). The Technology Model provides a disciplined structure for analyzing one domain of human knowledge — technology. It mirrors the approach of Discipline Architecture: identify the core question, the method, the boundary, and the connection to other disciplines.</p>
+<p><strong>World System Architecture</strong> (the structure of global systems). Technologies analyzed through this model reveal their role in global systems: energy, communication, finance, logistics, governance. The system effect and infrastructure fields directly connect to world system analysis.</p>
+<p><strong>Institution Architecture</strong> (the structure of organized human systems). The governance, adoption, and dependency fields reveal how technologies interact with institutions. Institutions adopt, regulate, resist, and are reshaped by technologies.</p>
+<p><strong>Industry Architecture</strong> (the structure of production and exchange). The cost transformation, workflow change, and scale fields reveal how technologies restructure industries.</p>
+<p><strong>Power Architecture</strong> (the structure of control and influence). The dependency, governance, and system effect fields reveal how technologies create, concentrate, or distribute power.</p>
+</section>
+<section id="personal-use" class="level2" data-number="19.9">
+<h2 data-number="19.9" class="anchored" data-anchor-id="personal-use"><span class="header-section-number">19.9</span> Personal Use</h2>
+<p>The Technology Model is a personal thinking tool. Use it in the following ways:</p>
+<p><strong>When learning about a new technology.</strong> Write a one-page map. This forces you to move beyond superficial understanding. You will discover gaps in your knowledge — infrastructure you had not considered, failure modes you had not anticipated, dependencies you had not seen.</p>
+<p><strong>When making a technology decision.</strong> Map the technologies you are considering. Compare them field by field. The comparison reveals differences that are not visible when comparing only features or performance metrics.</p>
+<p><strong>When advising others.</strong> Use the model to structure your analysis and communicate clearly. A well-structured map is more useful than a long opinion.</p>
+<p><strong>When writing or presenting.</strong> The model provides a natural structure for technology analysis: problem, mechanism, infrastructure, cost, workflow, adoption, consequences, governance. Audiences follow structured analysis more readily than unstructured commentary.</p>
+<p><strong>When building.</strong> Use the model during design. For each field, ask: what is our answer? If you cannot answer the infrastructure field, you have undefined dependencies. If you cannot answer the failure mode field, you have unexamined risk.</p>
+<p><strong>For lifelong learning.</strong> The model is a stable framework. Technologies change rapidly. The model does not. By learning to use the model, you equip yourself to analyze technologies that do not yet exist.</p>
+</section>
+<section id="chapter-summary" class="level2" data-number="19.10">
+<h2 data-number="19.10" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">19.10</span> Chapter Summary</h2>
+<p>The Technology Model is the central output of this book. Its fourteen fields — Problem, Capability Extension, Mechanism, Components, Infrastructure, Cost Transformation, Workflow Change, Adoption, Scale, Dependency, System Effect, Failure Mode, Governance and Ethics, and Future Path — provide a stable, reusable schema for understanding any technology. Mastery of this model transforms technology from a stream of novelties into a structured domain of capability, infrastructure, cost, dependency, and system change. Technology architecture allows a person to see technology not as novelty, but as capability, infrastructure, cost transformation, dependency, and system change. This is the skill this book was written to build.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch17.html" class="pagination-link" aria-label="Chapter 17 — Building with Technology">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Building with Technology</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./summary.html" class="pagination-link" aria-label="Summary">
+        <span class="nav-page-text">Summary</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
